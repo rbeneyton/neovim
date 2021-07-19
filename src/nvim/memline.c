@@ -1608,6 +1608,12 @@ static time_t swapfile_info(char *fname, StringBuilder *msg)
           kv_printf(*msg, "%d", (int)char_to_long(b0.b0_pid));
           if ((proc_running = swapfile_proc_running(&b0, fname))) {
             kv_printf(*msg, _(" (STILL RUNNING)"));
+            const int pid = (int)char_to_long(b0.b0_pid);
+            char extra_info[512];
+            if (os_proc_tmux_info(pid, extra_info)) {
+              kv_printf(*msg, _("\n              tmux: "));
+              kv_printf(*msg, "%s", extra_info);
+            }
           }
         }
 
